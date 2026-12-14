@@ -104,3 +104,17 @@ lebih dulu; setelah selesai jalankan `python init_db.py` lagi.
 - `student_no` bersifat `UNIQUE`, jadi form edit menampilkan field itu `readonly`.
 - Slide 12 menyebut Flask-SQLAlchemy sebagai alternatif ORM; project ini memakai
   `sqlite3` tulisan tangan agar fokus pada SQL fundamental (tanpa dependensi tambahan).
+
+## Laporan (PDF)
+
+Laporan tugas ada di [`paper/Laporan_Pertemuan14_StudentData.pdf`](paper/Laporan_Pertemuan14_StudentData.pdf)
+(27 halaman): identitas, kode lengkap, langkah deploy Raspberry Pi, screenshot hasil
+eksekusi, dan repository GitHub. Isinya di-generate ulang dengan:
+
+```powershell
+python paper/make_logs.py          # log eksekusi nyata -> paper/logs/
+powershell -File paper/make_pdf.ps1  # HTML + PDF (butuh Chrome/Edge)
+```
+
+> Raspberry Pi tidak tersedia saat laporan disusun, jadi screenshot untuk langkah
+> deploy masih berupa kotak placeholder yang harus diisi sendiri setelah Pi tersedia.

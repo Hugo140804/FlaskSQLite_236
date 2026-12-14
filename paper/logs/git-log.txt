@@ -1,0 +1,11 @@
+$ git log --oneline --decorate --graph
+*   361810a (HEAD -> main, origin/main, origin/HEAD) Merge remote first commit with local project history
+|\  
+| * 3754f66 first commit
+* f1fcc33 Add README and final project files
+* b7fa476 Add deploy script, screenshots pipeline and report assets
+* c042a81 Pertemuan 14: Student Data CRUD with Flask and SQLite (Lab 01-04)
+
+$ git remote -v
+origin	https://github.com/Hugo140804/FlaskSQLite_236.git (fetch)
+origin	https://github.com/Hugo140804/FlaskSQLite_236.git (push)
