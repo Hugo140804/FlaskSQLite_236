@@ -1,0 +1,6 @@
+$ python -c "<route map>"
+['GET'] / -> index
+['GET', 'POST'] /add -> add
+['POST'] /delete/<int:id> -> delete
+['GET', 'POST'] /edit/<int:id> -> edit
+['GET'] /static/<path:filename> -> static

@@ -1,0 +1,21 @@
+$ python test_app.py
+test_crud_add_rejects_duplicate_student_no (__main__.StudentDataTest.test_crud_add_rejects_duplicate_student_no) ... ok
+test_crud_add_requires_student_no (__main__.StudentDataTest.test_crud_add_requires_student_no) ... ok
+test_crud_add_student (__main__.StudentDataTest.test_crud_add_student) ... ok
+test_crud_delete_removes_row (__main__.StudentDataTest.test_crud_delete_removes_row) ... ok
+test_crud_delete_requires_post (__main__.StudentDataTest.test_crud_delete_requires_post) ... ok
+test_crud_edit_changes_row (__main__.StudentDataTest.test_crud_edit_changes_row) ... ok
+test_crud_edit_missing_student_redirects (__main__.StudentDataTest.test_crud_edit_missing_student_redirects) ... ok
+test_crud_edit_prefills_form (__main__.StudentDataTest.test_crud_edit_prefills_form) ... ok
+test_injection_in_search_returns_nothing (__main__.StudentDataTest.test_injection_in_search_returns_nothing) ... ok
+test_injection_in_student_no_is_stored_as_text (__main__.StudentDataTest.test_injection_in_student_no_is_stored_as_text) ... ok
+test_read_index_lists_students_sorted_by_name (__main__.StudentDataTest.test_read_index_lists_students_sorted_by_name) ... ok
+test_search_is_case_insensitive_for_ascii (__main__.StudentDataTest.test_search_is_case_insensitive_for_ascii) ... ok
+test_search_no_match (__main__.StudentDataTest.test_search_no_match) ... ok
+test_search_partial_name (__main__.StudentDataTest.test_search_partial_name) ... ok
+test_ui_has_search_edit_delete_and_css (__main__.StudentDataTest.test_ui_has_search_edit_delete_and_css) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.278s
+
+OK

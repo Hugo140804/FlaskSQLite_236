@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add student</title>
+  <link rel="stylesheet"
+        href="http://127.0.0.1:5000/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="http://127.0.0.1:5000/">Student Data</a></h1>
+    <a class="btn" href="http://127.0.0.1:5000/add">+ Add student</a>
+  </header>
+
+  
+    
+      
+        <p class="flash error">Student number 2361001 already exists.</p>
+      
+    
+  
+
+  
+  <h2>Add student</h2>
+
+  
+    
+      
+        <p class="flash error">Student number 2361001 already exists.</p>
+      
+    
+  
+
+  <form class="card" method="post">
+    <label for="student_no">Student No</label>
+    <input id="student_no" name="student_no" required
+           value="2361001"
+           >
+
+    <label for="name">Name</label>
+    <input id="name" name="name" required
+           value="Duplikat">
+
+    <label for="major">Major</label>
+    <input id="major" name="major" required
+           value="Informatika">
+
+    <label for="cohort">Cohort</label>
+    <input id="cohort" name="cohort" type="number" required
+           min="2000" max="2100"
+           value="2023">
+
+    <div class="actions">
+      <button type="submit">Save</button>
+      <a href="http://127.0.0.1:5000/">Cancel</a>
+    </div>
+  </form>
+
+</body>
+</html>

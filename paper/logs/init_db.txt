@@ -1,0 +1,2 @@
+$ python init_db.py
+Database initialized: D:\Semester 3\Pemrograman multiplatform\Pertemuan 14\student_data\instance

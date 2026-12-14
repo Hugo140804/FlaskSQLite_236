@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Data - List</title>
+  <link rel="stylesheet"
+        href="http://127.0.0.1:5000/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="http://127.0.0.1:5000/">Student Data</a></h1>
+    <a class="btn" href="http://127.0.0.1:5000/add">+ Add student</a>
+  </header>
+
+  
+    
+      
+        <p class="flash success">Student Dewi Anggraini was added.</p>
+      
+    
+  
+
+  
+  <form class="search" method="get" action="/">
+    <input type="text" name="q" value=""
+           placeholder="Search name...">
+    <button type="submit">Search</button>
+    
+  </form>
+
+  <p class="count">
+    4 students
+    
+  </p>
+
+  <table>
+    <tr>
+      <th>No</th>
+      <th>Student No</th>
+      <th>Name</th>
+      <th>Major</th>
+      <th>Cohort</th>
+      <th>Actions</th>
+    </tr>
+    
+      <tr>
+        <td>1</td>
+        <td>2361001</td>
+        <td>Andi Pratama</td>
+        <td>Informatika</td>
+        <td>2023</td>
+        <td class="actions">
+          <a href="http://127.0.0.1:5000/edit/1">Edit</a>
+          <form method="post" action="/delete/1"
+                onsubmit="return confirm('Delete Andi Pratama?')">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    
+      <tr>
+        <td>2</td>
+        <td>2361002</td>
+        <td>Bunga Lestari</td>
+        <td>Sistem Informasi</td>
+        <td>2023</td>
+        <td class="actions">
+          <a href="http://127.0.0.1:5000/edit/2">Edit</a>
+          <form method="post" action="/delete/2"
+                onsubmit="return confirm('Delete Bunga Lestari?')">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    
+      <tr>
+        <td>3</td>
+        <td>2361003</td>
+        <td>Citra Maharani</td>
+        <td>Teknologi Informasi</td>
+        <td>2024</td>
+        <td class="actions">
+          <a href="http://127.0.0.1:5000/edit/3">Edit</a>
+          <form method="post" action="/delete/3"
+                onsubmit="return confirm('Delete Citra Maharani?')">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    
+      <tr>
+        <td>4</td>
+        <td>2361004</td>
+        <td>Dewi Anggraini</td>
+        <td>Sistem Informasi</td>
+        <td>2025</td>
+        <td class="actions">
+          <a href="http://127.0.0.1:5000/edit/4">Edit</a>
+          <form method="post" action="/delete/4"
+                onsubmit="return confirm('Delete Dewi Anggraini?')">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    
+  </table>
+
+</body>
+</html>

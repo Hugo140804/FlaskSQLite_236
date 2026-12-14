@@ -1,0 +1,13 @@
+# Live HTTP checks against http://127.0.0.1:5000
+# (server: python app.py)
+GET  /                     -> 200
+GET  /?q=ung               -> 200
+GET  /add                  -> 200
+GET  /edit/2               -> 200
+GET  /edit/9999            -> 302 (redirect)
+GET  /delete/3             -> 405 (GET not allowed)
+POST /add (valid)          -> 302
+POST /add (duplicate no)   -> 400
+POST /edit/1               -> 302
+POST /delete/2             -> 302
+GET  /?q=' OR '1'='1       -> 200 (0 rows)
