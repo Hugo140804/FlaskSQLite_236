@@ -1,0 +1,13 @@
+$ git push origin main
+To https://github.com/Hugo140804/FlaskSQLite_236.git
+   361810a..476e544  main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git status -sb
+## main...origin/main
+476e544 Add report: PDF (identity, full code, Raspberry Pi deploy steps, execution screenshots, repository)
+361810a Merge remote first commit with local project history
+f1fcc33 Add README and final project files
+b7fa476 Add deploy script, screenshots pipeline and report assets
+c042a81 Pertemuan 14: Student Data CRUD with Flask and SQLite (Lab 01-04)
+3754f66 first commit

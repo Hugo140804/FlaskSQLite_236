@@ -78,11 +78,16 @@ python app.py</pre>
   <h3>5.1 Riwayat commit (asli dari project)</h3>
   {log("git-log.txt", "git log --oneline dari repository project.")}
 
-  <h3>5.2 Halaman repository</h3>
+  <h3>5.2 Bukti push ke GitHub</h3>
+  <p>Commit terakhir berhasil dikirim ke <code>origin/main</code>:</p>
+  {log("git-push.txt", "Output git push: 361810a..476e544 main -> main (repository tersinkron).")}
+
+  <h3>5.3 Halaman repository</h3>
   {placeholder(
       "Browser: halaman repository GitHub",
       ["Buka " + s['repo'],
        "Screenshot seluruh halaman repo (nama repo, daftar file, commit terakhir)"],
-      "Bukti repository publik berisi kode project.")}
+      "Bukti repository publik berisi kode project. (Headless browser tidak bisa "
+      "login GitHub, jadi halaman ini diambil manual.)")}
 </div>
 """

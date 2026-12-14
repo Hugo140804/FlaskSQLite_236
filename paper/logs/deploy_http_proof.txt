@@ -1,0 +1,18 @@
+# Bukti HTTP dari instance hasil deploy (port 8000), diambil 2026-12-14 11:15
+# Request dikirim dengan header Host: 192.168.1.42:8000 (alamat 'Pi' pada simulasi)
+
+$ curl -s -D - -o /dev/null -H 'Host: 192.168.1.42:8000' http://127.0.0.1:8000/ | head -1
+HTTP/1.1 200 OK
+$ curl -s -D - -o /dev/null -H 'Host: 192.168.1.42:8000' http://127.0.0.1:8000/ | grep -i '^x-served-host'
+X-Served-Host: 192.168.1.42:8000
+$ curl -s -o /dev/null -w 'HTTP status dari Pi: %{http_code}\n' http://127.0.0.1:8000/
+HTTP status dari Pi: 200
+$ curl -s -o /dev/null -w 'POST /add lewat jaringan -> %{http_code}\n' -H 'Host: 192.168.1.42:8000' -d 'student_no=2361006' -d 'name=Pi Kilang' -d 'major=Informatika' -d 'cohort=2025' http://127.0.0.1:8000/add
+POST /add lewat jaringan -> 302
+$ curl -s -H 'Host: 192.168.1.42:8000' http://127.0.0.1:8000/ | grep -oE '2361005|2361006|Pi Deploy|Pi Kilang' | sort -u
+2361005
+2361006
+Pi Deploy
+Pi Kilang
+$ curl -s -o /dev/null -w 'GET /delete/4 (harus 405) -> %{http_code}\n' -H 'Host: 192.168.1.42:8000' http://127.0.0.1:8000/delete/4
+GET /delete/4 (harus 405) -> 405

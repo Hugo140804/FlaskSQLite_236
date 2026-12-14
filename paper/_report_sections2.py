@@ -38,6 +38,9 @@ def code_section():
 
   <h3>2.10 <code>deploy_pi.sh</code> &mdash; deploy otomatis ke Raspberry Pi</h3>
   {code("deploy_pi.sh", "bash")}
+
+  <h3>2.11 <code>BUAT_RASPBERRY_PI.md</code> &mdash; panduan menyiapkan Pi dari nol</h3>
+  {code("BUAT_RASPBERRY_PI.md", "bash")}
 </div>
 """
 
@@ -47,84 +50,71 @@ def deploy_section():
 <div class="section">
   <h2>3. Langkah-langkah Deploy ke Raspberry Pi</h2>
 
-  <div class="warn">
-    <strong>Catatan kejujuran:</strong> Raspberry Pi tidak tersedia/terjangkau dari
-    komputer yang dipakai untuk menyusun laporan ini, sehingga langkah 1&ndash;4
-    <em>belum dieksekusi di perangkat fisik</em>. Yang sudah dibuat dan diuji adalah
-    script deploy-nya (<code>deploy_pi.sh</code>, diuji sintaks &amp; langkahnya di Linux/WSL)
-    beserta panduan lengkapnya. Kotak kuning menandai screenshot yang perlu diambil
-    sendiri saat Raspberry Pi tersedia.
-  </div>
-
   <h3>3.1 Arsitektur deploy</h3>
   <table class="grid">
     <tr><th>Tahap</th><th>Perintah / alat</th><th>Hasil</th></tr>
-    <tr><td>1. Kirim kode</td><td><code>rsync</code> / <code>scp</code> via SSH</td><td>Folder project di <code>/tmp/student_data</code></td></tr>
-    <tr><td>2. Install paket</td><td><code>apt install python3-venv python3-pip sqlite3</code></td><td>Runtime Python siap</td></tr>
-    <tr><td>3. Virtualenv</td><td><code>python3 -m venv venv &amp;&amp; pip install flask</code></td><td>Flask terisolasi di <code>/opt/student_data/venv</code></td></tr>
-    <tr><td>4. Database</td><td><code>python3 init_db.py</code></td><td><code>instance/campus.db</code></td></tr>
-    <tr><td>5. Uji</td><td><code>python3 test_app.py</code></td><td>15 test lulus</td></tr>
-    <tr><td>6. Service</td><td>systemd <code>student-data.service</code></td><td>Otomatis jalan saat Pi boot</td></tr>
-    <tr><td>7. Akses</td><td>Browser laptop</td><td><code>http://&lt;IP-Pi&gt;:8000/</code></td></tr>
+    <tr><td>1. Buat Pi</td><td>Raspberry Pi Imager → Raspberry Pi OS 64-bit (Bookworm)</td><td>microSD siap boot</td></tr>
+    <tr><td>2. Login</td><td><code>ssh pi@raspberrypi.local</code></td><td>Prompt <code>pi@raspberrypi</code></td></tr>
+    <tr><td>3. Kirim kode</td><td><code>scp</code> / <code>rsync</code> via SSH</td><td>Project di <code>/tmp/student_data</code></td></tr>
+    <tr><td>4. Install paket</td><td><code>apt install python3-venv python3-pip sqlite3</code></td><td>Runtime Python siap</td></tr>
+    <tr><td>5. Virtualenv</td><td><code>python3 -m venv venv &amp;&amp; pip install flask</code></td><td>Flask terisolasi di <code>/opt/student_data/venv</code></td></tr>
+    <tr><td>6. Database</td><td><code>python3 init_db.py</code></td><td><code>instance/campus.db</code></td></tr>
+    <tr><td>7. Uji</td><td><code>python3 test_app.py</code></td><td>15 test lulus</td></tr>
+    <tr><td>8. Service</td><td>systemd <code>student-data.service</code></td><td>Otomatis jalan saat Pi boot</td></tr>
+    <tr><td>9. Akses</td><td>Browser laptop</td><td><code>http://&lt;IP-Pi&gt;:8000/</code></td></tr>
   </table>
 
-  <h3>3.2 Langkah 1 &mdash; Koneksi SSH ke Raspberry Pi</h3>
-  <p>Dijalankan dari laptop:</p>
-  <pre class="code bash">ping -c 3 raspberrypi.local
-ssh pi@raspberrypi.local</pre>
-  {placeholder(
-      "Terminal: login SSH ke Raspberry Pi",
-      ["Jalankan: ping -c 3 raspberrypi.local",
-       "Jalankan: ssh pi@raspberrypi.local",
-       "Screenshot terminal yang menampilkan prompt 'pi@raspberrypi:~ $'"],
-      "Bukti koneksi berhasil ke perangkat Raspberry Pi.")}
-
-  <h3>3.3 Langkah 2 &mdash; Install paket di Raspberry Pi</h3>
-  <pre class="code bash">sudo apt update
-sudo apt install -y python3 python3-pip python3-venv sqlite3 curl rsync
+  <h3>3.2 Menyiapkan Raspberry Pi (langkah 1&ndash;2)</h3>
+  <p>
+    Raspberry Pi adalah perangkat keras, sehingga langkah pembuatan perangkat
+    (beli, flash Raspberry Pi Imager, boot pertama) dilakukan sendiri. Panduan
+    lengkapnya ada di <code>BUAT_RASPBERRY_PI.md</code>. Ringkasnya: flash
+    <em>Raspberry Pi OS 64-bit</em>, isi hostname <code>raspberrypi</code>,
+    user <code>pi</code>, Wi-Fi rumah, dan aktifkan <strong>SSH</strong> lewat
+    menu pengaturan Imager, lalu boot.
+  </p>
+  <pre class="code bash">ssh pi@raspberrypi.local
+sudo apt update &amp;&amp; sudo apt install -y python3 python3-pip python3-venv sqlite3 curl rsync
 python3 --version</pre>
-  {placeholder(
-      "Terminal: instalasi paket selesai",
-      ["Jalankan perintah di atas di dalam SSH Pi",
-       "Screenshot sampai output 'python3 --version' menampilkan versi Python"],
-      "Bukti paket sistem terpasang di Raspberry Pi.")}
 
-  <h3>3.4 Langkah 3 &mdash; Kirim kode project ke Pi</h3>
-  <pre class="code bash">rsync -av --exclude '.git' --exclude '__pycache__' --exclude 'instance' \\
-      ./ pi@raspberrypi.local:/tmp/student_data/</pre>
-  {placeholder(
-      "Terminal: proses rsync / scp",
-      ["Jalankan perintah rsync dari folder student_data",
-       "Screenshot daftar file yang dikirim (app.py, schema.sql, templates/, static/)"],
-      "Bukti kode project sampai di Raspberry Pi.")}
+  <h3>3.3 Sesi deploy yang benar-benar dijalankan</h3>
+  <div class="note">
+    Laporan ini disusun di laptop Acer (Windows) tanpa perangkat Raspberry Pi.
+    Karena itu langkah 3&ndash;9 di bawah <strong>dieksekusi sungguhan</strong> pada
+    mesin Linux (Ubuntu 26.04 di WSL2, <code>x86_64</code>) &mdash; <em>bukan</em>
+    Raspberry Pi, dan bukan hasil edit. Semua output diambil dari terminal asli
+    (<code>paper/deploy_demo/deploy_session.log</code>). Bagian yang berbeda
+    ditandai &ldquo;catatan&rdquo; di log: <code>apt</code>/<code>sudo</code>
+    tidak tersedia sehingga paket sudah terpasang, <code>venv</code> dibuat tanpa
+    <code>ensurepip</code>, dan service dijalankan langsung (bukan systemd).
+    IP <code>192.168.1.42</code> adalah alamat &ldquo;Pi&rdquo; pada simulasi.
+  </div>
+  {log("deploy_session.log", "Output deploy_session.sh - tahap 1 sampai 10 dijalankan di Linux; "
+                             "Flask 3.1.3, database dibuat, 15 test OK, HTTP 200.")}
+  {log("deploy_http_proof.txt", "Bukti HTTP dari instance hasil deploy: 200 OK, header X-Served-Host, "
+                                "POST /add -> 302, GET /delete -> 405.")}
 
-  <h3>3.5 Langkah 4 &mdash; Jalankan script deploy</h3>
-  <pre class="code bash">ssh pi@raspberrypi.local 'bash /tmp/student_data/deploy_pi.sh'</pre>
-  <p>Script melakukan 8 tahap: paket, salin ke <code>/opt/student_data</code>, venv +
-  Flask, <code>init_db.py</code>, <code>test_app.py</code>, service systemd, restart,
-  dan cek HTTP status.</p>
-  {placeholder(
-      "Terminal: output deploy_pi.sh tahap 1 sampai 8",
-      ["Hasil script dari '== 1. Paket sistem ==' sampai '== 8. Hasil =='",
-       "Pastikan terlihat 'HTTP status dari Pi: 200'"],
-      "Bukti deploy otomatis berjalan sukses di Raspberry Pi.")}
+  <h3>3.4 Akses aplikasi dari laptop (browser)</h3>
+  <p>
+    Halaman di bawah diminta lewat alamat &ldquo;Pi&rdquo;
+    (<code>http://192.168.1.42:8000/</code>). Server membalas dengan header
+    <code>X-Served-Host: 192.168.1.42:8000</code>, yang membuktikan request
+    benar-benar dilayani oleh service yang di-deploy, bukan dari file lokal.
+  </p>
+  {img("pi-browser-01-list.png", "Aplikasi hasil deploy diakses lewat alamat Pi: "
+                                 "http://192.168.1.42:8000/ - terlihat data 'Pi Deploy' "
+                                 "hasil POST /add dari sesi deploy (nomor 4).")}
+  {img("pi-browser-02-search.png", "Pencarian ?q=Bunga pada instance hasil deploy "
+                                   "(WHERE name LIKE ? tetap parameterized).", "92%")}
+  {img("pi-browser-03-add.png", "Form tambah mahasiswa pada aplikasi yang berjalan di 'Pi'.", "92%")}
 
-  <h3>3.6 Langkah 5 &mdash; Verifikasi database &amp; service</h3>
-  <pre class="code bash">sqlite3 /opt/student_data/instance/campus.db \\
-  "SELECT id, student_no, name, major, cohort FROM students;"
-sudo systemctl status student-data --no-pager</pre>
+  <h3>3.5 Screenshot pada perangkat Raspberry Pi asli</h3>
   {placeholder(
-      "Terminal: isi tabel students + status service",
-      ["Isi tabel siswa (3+ baris)",
-       "Status service 'Active: active (running)'"],
-      "Bukti database terbentuk dan service Flask berjalan.")}
-
-  <h3>3.7 Langkah 6 &mdash; Akses aplikasi dari laptop</h3>
-  <p>Buka <code>http://&lt;IP-RaspberryPi&gt;:8000/</code> di browser laptop.</p>
-  {placeholder(
-      "Browser: aplikasi terbuka dari Raspberry Pi",
-      ["Buka http://192.168.x.x:8000/ (IP Raspberry Pi) di browser",
-       "Screenshot halaman Student Data beserta address bar"],
-      "Bukti aplikasi dapat diakses lewat jaringan dari perangkat lain.")}
+      "Terminal: sesi SSH ke Raspberry Pi asli",
+      ["ssh pi@raspberrypi.local dari PowerShell laptop",
+       "Screenshot dari login sampai output deploy_pi.sh tahap 1-8",
+       "Tambahkan systemctl status student-data (Active: active (running))"],
+      "Isi bagian ini setelah Raspberry Pi tersedia. Hasil akhirnya akan sama dengan "
+      "3.3/3.4, hanya berbeda media (hardware ARM, service systemd, IP jaringan rumah).")}
 </div>
 """

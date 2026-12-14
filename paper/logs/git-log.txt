@@ -1,5 +1,6 @@
 $ git log --oneline --decorate --graph
-*   361810a (HEAD -> main, origin/main, origin/HEAD) Merge remote first commit with local project history
+* 476e544 (HEAD -> main, origin/main, origin/HEAD) Add report: PDF (identity, full code, Raspberry Pi deploy steps, execution screenshots, repository)
+*   361810a Merge remote first commit with local project history
 |\  
 | * 3754f66 first commit
 * f1fcc33 Add README and final project files

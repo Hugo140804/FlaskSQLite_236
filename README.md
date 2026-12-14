@@ -20,6 +20,7 @@ student_data/
 ├── test.sh                 uji tiap route dengan curl (server harus berjalan)
 ├── deploy_pi.sh            deploy otomatis ke Raspberry Pi (venv + systemd)
 ├── DEPLOY_RASPBERRY_PI.md  panduan deploy langkah demi langkah
+├── BUAT_RASPBERRY_PI.md    panduan menyiapkan Raspberry Pi dari nol (beli, flash, SSH)
 ├── capture_screenshots.sh  ambil screenshot halaman via headless Chrome
 ├── templates/
 │   ├── base.html           layout + flash message
@@ -108,13 +109,19 @@ lebih dulu; setelah selesai jalankan `python init_db.py` lagi.
 ## Laporan (PDF)
 
 Laporan tugas ada di [`paper/Laporan_Pertemuan14_StudentData.pdf`](paper/Laporan_Pertemuan14_StudentData.pdf)
-(27 halaman): identitas, kode lengkap, langkah deploy Raspberry Pi, screenshot hasil
+(33 halaman): identitas, kode lengkap, langkah deploy Raspberry Pi, screenshot hasil
 eksekusi, dan repository GitHub. Isinya di-generate ulang dengan:
 
 ```powershell
-python paper/make_logs.py          # log eksekusi nyata -> paper/logs/
-powershell -File paper/make_pdf.ps1  # HTML + PDF (butuh Chrome/Edge)
+python paper/make_logs.py                    # log eksekusi lokal -> paper/logs/
+bash paper/deploy_demo/deploy_session.sh     # simulasi deploy di Linux (WSL)
+bash paper/deploy_demo/http_proof.sh         # bukti HTTP dari instance deploy
+python paper/deploy_demo/pin_shot.py         # screenshot browser via alamat Pi
+python paper/collect_deploy_logs.py          # kumpulkan log ke paper/logs/
+powershell -File paper/make_pdf.ps1          # HTML + PDF (butuh Chrome/Edge)
 ```
 
-> Raspberry Pi tidak tersedia saat laporan disusun, jadi screenshot untuk langkah
-> deploy masih berupa kotak placeholder yang harus diisi sendiri setelah Pi tersedia.
+> Raspberry Pi asli belum tersedia saat laporan disusun. Langkah deploy sudah
+> dijalankan penuh di Linux (WSL) dan didokumentasikan apa adanya di
+> `paper/deploy_demo/deploy_session.log`; yang masih placeholder hanya screenshot
+> terminal Pi asli dan halaman repo GitHub. Panduan menyiapkan Pi: `BUAT_RASPBERRY_PI.md`.
